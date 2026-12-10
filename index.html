@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Haoyuan He (何浩源) studies AI security and computer vision at Tsinghua University. Explore his research on watermarking and self-improving AI.">
+  <title>Haoyuan He 何浩源 · Tsinghua University</title>
+  <style>
+    :root {
+      --paper:#f7f5ed; --ink:#152f2b; --deep:#102e29; --muted:#49605a;
+      --rule:#c9d0c3; --orange:#b33a21; --acid:#e3f288;
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC",serif;
+      --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:24px}
+    body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+    a {color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+    a:focus-visible,button:focus-visible,input:focus-visible {outline:3px solid #d15b32;outline-offset:5px}
+    button,input {font:inherit}
+    .wrap {width:min(1300px,90%);margin-inline:auto}
+    .skip {position:absolute;z-index:3;left:12px;top:-100px;background:white;padding:8px}
+    .skip:focus {top:10px}
+    header {display:flex;align-items:center;justify-content:space-between;padding-block:25px 22px;border-bottom:1px solid var(--rule);gap:18px}
+    .brand,.nav,.text-link,.affil,.metadata,.action,.section-intro {display:flex;align-items:center}
+    .brand {gap:10px;text-decoration:none;font-weight:680;letter-spacing:-.025em}
+    .monogram {display:inline-grid;place-items:center;position:relative;width:34px;height:34px;background:var(--ink);color:var(--acid);font-family:Georgia,serif;font-size:26px;line-height:1;font-style:italic}
+    .nav {gap:clamp(12px,2.7vw,38px);font-size:.84rem;font-weight:560}
+    .nav a,footer a {text-decoration:none}
+    .nav a:hover,footer a:hover,.brand:hover,.text-link:hover {color:var(--orange)}
+    .language {cursor:pointer;background:transparent;border:1px solid #a0afa0;border-radius:24px;color:var(--ink);padding:3px 13px;min-height:32px;font-size:.79rem}
+    .language:hover {background:#e8ecdd}
+    .hero {display:grid;grid-template-columns:.9fr 1.12fr;align-items:center;gap:clamp(28px,5vw,90px);padding-block:clamp(45px,5.5vw,88px) clamp(42px,4.8vw,76px)}
+    .affil,.kicker {font:600 .69rem/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+    .affil {gap:10px;color:var(--muted)}
+    .affil::before {content:"";width:24px;height:2px;background:var(--orange)}
+    h1,h2,h3,p,figure {margin:0}
+    h1,h2,h3 {font-weight:400}
+    h1 {font-family:var(--serif);font-size:clamp(76px,8.7vw,145px);letter-spacing:-.073em;line-height:.87;margin:26px 0 24px}
+    h1 .last {display:block}
+    h1 .native {display:inline-block;margin-left:clamp(14px,1.7vw,27px);font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;font-weight:400;font-size:.215em;letter-spacing:.13em;color:var(--orange);vertical-align:.27em}
+    .bio {max-width:36ch;color:#354f48;font-size:clamp(1rem,1.25vw,1.21rem);line-height:1.6;text-wrap:pretty}
+    .actions {display:flex;gap:24px;align-items:center;margin-top:27px;flex-wrap:wrap}
+    .action,.text-link {width:fit-content;gap:12px;text-decoration:none;font-size:.88rem;font-weight:600}
+    .action {background:var(--ink);color:var(--paper);padding:11px 17px;border-radius:3px}
+    .action:hover {background:#29544a}
+    .text-link {padding:8px 0;border-bottom:1px solid #95a196;gap:8px}
+    .arrow {font-family:Arial,sans-serif}
+    .plate {position:relative;overflow:hidden;border-radius:3px;background:var(--deep);color:#f1eed8;box-shadow:0 2px 0 #10382b12}
+    .mountains {width:100%;height:auto;display:block;aspect-ratio:800/522;background:radial-gradient(circle at 65% 27%,#ff7946 0 11%,transparent 11.3%),linear-gradient(140deg,#214244,#071e20)}
+    .plate-tag,.plate-corner {position:absolute;top:4.8%;font:500 clamp(8px,.69vw,10px)/1 var(--mono);letter-spacing:.11em;color:#d2e3ce;text-transform:uppercase}
+    .plate-tag {left:4.1%}.plate-corner {right:4.1%}
+    .control {display:grid;grid-template-columns:auto minmax(50px,1fr) 4ch;gap:14px;align-items:center;padding:12px 4%;border-top:1px solid #41625a;background:#193a32}
+    .control label {font-size:.78rem;font-weight:600;color:#e9ecce}
+    .control output {text-align:right;font:.66rem var(--mono);color:#d6dfba}
+    input[type=range] {width:100%;height:28px;margin:0;background:transparent;accent-color:var(--acid);cursor:ew-resize;appearance:none;-webkit-appearance:none}
+    input[type=range]::-webkit-slider-runnable-track {height:2px;background:#879c78}
+    input[type=range]::-webkit-slider-thumb {-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--acid);margin-top:-7.5px;border:3px solid var(--deep);box-shadow:0 0 0 1px #bbcb8b}
+    input[type=range]::-moz-range-track {height:2px;background:#879c78}
+    input[type=range]::-moz-range-thumb {width:12px;height:12px;border-radius:50%;background:var(--acid);border:3px solid var(--deep)}
+    figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:9px;color:var(--muted);font-size:.76rem}
+    figcaption em {font-family:var(--serif);font-size:1rem;color:var(--ink)}
+    .research {width:100%;background:#e9edde;border-block:1px solid #c1c9b9}
+    .section-grid {display:grid;grid-template-columns:.72fr 1.5fr;gap:clamp(30px,6.2vw,104px);padding-block:clamp(44px,5.1vw,78px)}
+    .kicker {color:var(--orange);margin-bottom:13px}
+    h2 {font:400 clamp(2.55rem,4.5vw,4.5rem)/1.01 var(--serif);letter-spacing:-.053em;text-wrap:balance}
+    .questions {display:grid;gap:24px}
+    .question + .question {border-top:1px solid #b9c4b0;padding-top:21px}
+    h3 {font:400 clamp(1.36rem,2.3vw,2.2rem)/1.13 var(--serif);letter-spacing:-.032em;margin-bottom:8px}
+    .question p,.paper-desc {max-width:65ch;color:var(--muted);line-height:1.63;font-size:.96rem}
+    .paper-block {padding-block:clamp(46px,6vw,92px)}
+    .section-intro {justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:26px}
+    .section-intro h2 {font-size:clamp(2.65rem,4vw,4rem)}
+    .paper {display:grid;grid-template-columns:minmax(135px,.64fr) 1.7fr;gap:clamp(24px,5vw,80px);align-items:center}
+    .print {aspect-ratio:1.65;isolation:isolate;position:relative;overflow:hidden;background:#e66b43;border-radius:2px;display:grid;place-items:center}
+    .print::before,.print::after {content:"";position:absolute;inset:-20%;z-index:-1;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 3px,#672e1c 3.5px 4.4px,transparent 5px 8px);transform:rotate(-22deg) scale(1.02,.65)}
+    .print::after {transform:rotate(31deg) scale(.9,.65);opacity:.7}
+    .print span {font:italic clamp(1.9rem,4vw,4.1rem)/1 var(--serif);letter-spacing:-.08em;color:#fff6d6;background:#a33420;padding:.05em .17em .12em;transform:rotate(-5deg)}
+    .metadata {gap:10px;color:var(--orange);font:600 .7rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .paper h3 {font-size:clamp(1.55rem,2.15vw,2.3rem);margin:8px 0 10px;text-wrap:pretty}
+    .authors {font-size:.85rem;color:var(--muted);margin-bottom:12px}
+    .authors strong {color:var(--ink)}
+    .paper .text-link {margin-top:12px}
+    footer {border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:24px 32px;font-size:.82rem;color:var(--muted)}
+    footer div {display:flex;align-items:center;gap:20px}
+    html[lang=zh-CN] .bio {line-height:1.85}
+    html[lang=zh-CN] .question p,html[lang=zh-CN] .paper-desc {line-height:1.9}
+    html[lang=zh-CN] h2,html[lang=zh-CN] .question h3 {letter-spacing:.015em;line-height:1.24}
+    @media(min-width:1500px) {.hero {grid-template-columns:1fr 1.12fr}}
+    @media(max-width:860px) and (min-width:701px) {.hero{gap:24px;grid-template-columns:.95fr 1fr}h1{font-size:clamp(65px,9vw,79px)}.actions{gap:15px}.control{gap:8px}.plate-corner{display:none}}
+    @media(max-width:700px) {
+      .wrap{width:min(90%,560px)}header{padding-block:16px}.nav{gap:16px}.wide-nav{display:none}
+      .hero,.section-grid,.paper{grid-template-columns:1fr}.hero{gap:30px;padding-block:35px 31px}
+      h1{font-size:clamp(62px,13.8vw,96px);margin:17px 0 16px;line-height:.98}h1 .last{display:inline}
+      h1 .native{font-size:.24em;vertical-align:.13em;margin-left:12px}.actions{margin-top:17px}
+      .affil{font-size:.65rem}.bio{max-width:42ch}.section-grid{gap:24px}
+      .questions{gap:18px}.paper{gap:19px}.print{aspect-ratio:2.8}.print span{font-size:3rem}
+    }
+    @media(max-width:400px){
+      h1{font-size:clamp(52px,13.2vw,59px)}h1 .native{margin-left:8px}
+      .nav{gap:12px}.brand{gap:6px}.brand .wordmark{display:none}.control{gap:9px}
+      footer{font-size:.74rem;gap:10px}footer div{gap:12px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Haoyuan He"><span class="monogram" aria-hidden="true">h</span><span class="wordmark">Haoyuan He</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#research" data-zh="研究">Research</a>
+      <a href="#paper" data-zh="论文">Paper</a>
+      <a class="wide-nav" href="https://github.com/Hy-He221B">GitHub ↗</a>
+      <button class="language" id="language" type="button" aria-label="切换到中文" hidden>中文</button>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <p class="affil" data-zh="清华大学 · 博士生">PhD student · Tsinghua University</p>
+        <h1>Haoyuan <span class="last">He<span class="native" lang="zh-CN">何浩源</span></span></h1>
+        <p class="bio" data-zh="我研究 AI 安全与计算机视觉。我关心的是，图像被重新生成后还能留下哪些水印，以及一个模型的行为如何延续到下一代。">I study AI security and computer vision. I’m interested in what survives a change, from watermarks in regenerated images to behaviors passed between generations of AI models.</p>
+        <div class="actions">
+          <a class="action" href="#research"><span data-zh="我的研究">Explore my research</span><span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://arxiv.org/abs/2602.21508"><span>WaterVIB</span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure aria-labelledby="print-caption">
+        <div class="plate">
+          <canvas id="landscape" class="mountains" width="1000" height="652" role="img" aria-label="An engraved mountain landscape and a vermilion sun. The slider reveals the initials HH encoded in the image."></canvas>
+          <span class="plate-tag" aria-hidden="true" data-zh="交互版画">Interactive print</span><span class="plate-corner" aria-hidden="true">HH / WM</span>
+          <div class="control" id="control" hidden>
+            <label for="reveal" data-zh="显影签名">Reveal signature</label>
+            <input id="reveal" type="range" min="0" max="100" step="1" value="0" aria-describedby="print-caption">
+            <output id="amount" for="reveal">0%</output>
+          </div>
+        </div>
+        <figcaption id="print-caption"><em data-zh="《山中留痕》">Signature Ridge</em><span data-zh="像素里藏着我的姓名首字母。">My initials, hidden in the pixels.</span></figcaption>
+      </figure>
+    </div>
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="wrap section-grid">
+        <div><p class="kicker" data-zh="研究方向">Research</p><h2 id="research-title" data-zh="我在研究的问题">Questions I’m working on</h2></div>
+        <div class="questions">
+          <article class="question"><h3 data-zh="模型会从前一代继承什么？">What does a model inherit?</h3><p data-zh="当一个 AI 系统用自己的输出训练后继模型，前一代的选择就可能影响下一代的行为。我用受控实验研究哪些行为会在训练后延续。">When an AI system trains its successor on its own outputs, its choices can shape the next model. I use controlled experiments to study which behaviors persist after training.</p></article>
+          <article class="question"><h3 data-zh="图像被重新生成后，水印还能读出来吗？">Can a watermark survive regeneration?</h3><p data-zh="生成式编辑会改写图像纹理，也可能抹去藏在纹理里的水印。我研究怎样表示水印信息，让编辑后的图像依然保留可读的信号。">Generative editing can rewrite an image’s texture and erase the watermark it carries. I study how to represent a message so that it remains readable after the image changes.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap paper-block" id="paper" aria-labelledby="paper-title">
+      <div class="section-intro"><h2 id="paper-title" data-zh="代表论文">Selected paper</h2></div>
+      <article class="paper">
+        <div class="print" aria-hidden="true"><span>WaterVIB</span></div>
+        <div>
+          <p class="metadata"><span>arXiv</span><span aria-hidden="true">/</span><span data-zh="2026 年 2 月 · 预印本">February 2026 · Preprint</span></p>
+          <h3 lang="en">WaterVIB: Learning Minimal Sufficient Watermark Representations via Variational Information Bottleneck</h3>
+          <p class="authors"><strong>Haoyuan He</strong>, Yu Zheng, Jie Zhou, Jiwen Lu</p>
+          <p class="paper-desc" data-zh="我们用信息瓶颈约束编码器，让它保留解码水印所需的信息，减少对生成式编辑容易改变的纹理细节的依赖。">We use an information bottleneck to retain the signal needed to decode a watermark while reducing its dependence on image textures that generative editing can change.</p>
+          <a class="text-link" href="https://arxiv.org/abs/2602.21508"><span data-zh="在 arXiv 阅读">Read on arXiv</span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap"><span>Haoyuan He · <span lang="zh-CN">何浩源</span></span><div><a href="https://github.com/Hy-He221B">GitHub ↗</a><a href="#top"><span data-zh="返回顶部">Back to top</span> ↑</a></div></footer>
+  <script>
+    (() => {
+      const langButton = document.querySelector('#language');
+      const translate = Array.from(document.querySelectorAll('[data-zh]'), node => ({node, en:node.textContent}));
+      const canvas = document.querySelector('#landscape');
+      const englishAlt = canvas.getAttribute('aria-label');
+      function setLanguage(chinese) {
+        document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+        for (const {node, en} of translate) node.textContent = chinese ? node.dataset.zh : en;
+        langButton.textContent = chinese ? 'EN' : '中文';
+        langButton.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
+        canvas.setAttribute('aria-label', chinese ? '朱红落日下的山峦版画。拖动滑杆，可读出藏在图像里的 HH 签名。' : englishAlt);
+      }
+      langButton.hidden = false;
+      try {setLanguage(localStorage.getItem('homepage-language') === 'zh')} catch {setLanguage(false)}
+      langButton.addEventListener('click', () => {
+        const chinese = document.documentElement.lang === 'en';
+        setLanguage(chinese);
+        try {localStorage.setItem('homepage-language', chinese ? 'zh' : 'en')} catch {}
+      });
+
+      // Engrave an original landscape with successive, occluding contour lines.
+      const ctx = canvas.getContext('2d', {willReadFrequently:true});
+      if (!ctx) return;
+      const W = canvas.width, H = canvas.height;
+      let seed = 221;
+      function random() {seed = (Math.imul(1664525,seed) + 1013904223) >>> 0; return seed / 4294967296}
+      const sky = ctx.createLinearGradient(0,0,W,H);
+      sky.addColorStop(0,'#19383a'); sky.addColorStop(.65,'#0c292b'); sky.addColorStop(1,'#162f30');
+      ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+      for (let i=0; i<300; i++) {
+        const x=random()*W, y=random()*H*.73, r=.35+random()*1.05;
+        ctx.fillStyle='rgba(224,234,202,'+(.14+random()*.44)+')';
+        ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+      }
+      const sunX=W*.69, sunY=H*.34, sunR=H*.195;
+      ctx.save(); ctx.beginPath(); ctx.arc(sunX,sunY,sunR,0,2*Math.PI); ctx.clip();
+      const sunset=ctx.createLinearGradient(0,sunY-sunR,0,sunY+sunR);
+      sunset.addColorStop(0,'#ffb781'); sunset.addColorStop(.48,'#ff8255'); sunset.addColorStop(1,'#ee543b');
+      ctx.fillStyle=sunset; ctx.fillRect(sunX-sunR,sunY-sunR,2*sunR,2*sunR);
+      for (let y=sunY-sunR; y<sunY+sunR; y+=3.6) {
+        ctx.fillStyle='rgba(106,44,30,'+(.06+.2*(y-sunY+sunR)/(2*sunR))+')';
+        ctx.fillRect(sunX-sunR,y,2*sunR,.8);
+      }
+      ctx.restore();
+      function peak(x, center, width, height) {return height*Math.exp(-Math.pow(Math.abs((x-center)/width),1.36))}
+      function ridge(x,t) {
+        const drift=x+.13*t+.022*Math.sin(6*t);
+        const peaks=peak(drift,.24,.17,.34)+peak(drift,.48,.105,.50)+peak(drift,.79,.16,.23)+peak(drift,1.03,.10,.34);
+        const rock=.014*Math.sin(44*drift+2*t)+.008*Math.sin(87*drift-7*t)+.004*Math.sin(231*drift+3*t);
+        return H*(.705+.44*t-(peaks+rock)*(1-.7*t)*(.8+.18*Math.sin(4.7*t))+
+          .048*Math.sin(6.1*x+4.6*t)+.028*Math.cos(14*x-4*t)+.035*t*Math.sin(29*x+5*t));
+      }
+      for (let row=0;row<=109;row++) {
+        const t=row/109, points=new Path2D();
+        for (let px=-2;px<=W+3;px+=3) {
+          const y=ridge(px/W,t);
+          if(px===-2) points.moveTo(px,y); else points.lineTo(px,y);
+        }
+        const solid=new Path2D(points); solid.lineTo(W+4,H+2); solid.lineTo(-2,H+2); solid.closePath();
+        const a=Math.round(23-7*t), b=Math.round(61-21*t), c=Math.round(54-15*t);
+        ctx.fillStyle='rgb('+a+','+b+','+c+')';ctx.fill(solid);
+        const light=.46+.17*Math.cos(t*10)+.08*Math.sin(t*37);
+        const ink=ctx.createLinearGradient(0,0,W,0);
+        ink.addColorStop(0,'rgba(148,197,169,'+light+')');
+        ink.addColorStop(.44,'rgba(225,234,192,'+Math.min(.95,light+.25)+')');
+        ink.addColorStop(.7,'rgba(170,205,174,'+light+')');
+        ink.addColorStop(1,'rgba(110,164,149,'+light+')');
+        ctx.strokeStyle=ink;ctx.lineWidth=row%9===0?1.65:1.02;ctx.stroke(points);
+      }
+      // Store one signature bit per pixel in blue. Recover it from the finished image.
+      const stamp=document.createElement('canvas'); stamp.width=W;stamp.height=H;
+      const st=stamp.getContext('2d');st.fillStyle='#fff';st.textAlign='center';st.textBaseline='middle';
+      st.font='italic bold 280px Georgia,serif';st.fillText('HH',W*.50,H*.5);
+      const signature=st.getImageData(0,0,W,H).data;
+      const pixels=ctx.getImageData(0,0,W,H);
+      const decoded=ctx.createImageData(W,H);
+      for(let i=0;i<pixels.data.length;i+=4) {
+        const grain=Math.round((random()-.5)*8);
+        for(let k=0;k<3;k++) pixels.data[i+k]+=grain;
+        pixels.data[i+2]=(pixels.data[i+2]&254)|(signature[i+3]>127?1:0);
+        const bit=pixels.data[i+2]&1;
+        const tone=pixels.data[i+1];
+        decoded.data[i]=bit?226:11+tone*.22; decoded.data[i+1]=bit?242:31+tone*.28;
+        decoded.data[i+2]=bit?142:29+tone*.23;decoded.data[i+3]=255;
+      }
+      const slider=document.querySelector('#reveal'), amount=document.querySelector('#amount');
+      function display() {
+        const scan=Math.round(W*Number(slider.value)/100);
+        ctx.putImageData(pixels,0,0);
+        if(scan>0) ctx.putImageData(decoded,0,0,0,0,scan,H);
+        if(scan>0 && scan<W) {ctx.fillStyle='#e3f288';ctx.fillRect(scan-1,0,2,H)}
+        amount.textContent=slider.value+'%';
+      }
+      display();document.querySelector('#control').hidden=false;
+      slider.addEventListener('input',display);
+    })();
+  </script>
+</body>
+</html>
