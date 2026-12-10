@@ -70,6 +70,21 @@
     .question + .question {border-top:1px solid #b9c4b0;padding-top:21px}
     h3 {font:400 clamp(1.36rem,2.3vw,2.2rem)/1.13 var(--serif);letter-spacing:-.032em;margin-bottom:8px}
     .question p,.paper-desc {max-width:65ch;color:var(--muted);line-height:1.63;font-size:.96rem}
+    .projects {padding-block:8px clamp(44px,5.4vw,80px)}
+    .project-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.1vw,52px)}
+    .project-card {display:grid;align-content:start;gap:13px;min-width:0}
+    .project-art {display:block;width:100%;height:auto;aspect-ratio:2.28;border-radius:3px}
+    .project-art.lock {background:#ecd9ba}
+    .project-art.loop {background:#24283d}
+    .project-info {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .project-info h3 {margin:0;font-size:clamp(1.75rem,3vw,3rem);line-height:1.12}
+    .project-status {font:600 .7rem/1.6 var(--mono);color:var(--muted);white-space:nowrap;border-bottom:1px dashed #9bab9e;padding-bottom:2px}
+    @media(max-width:550px) {
+      .project-grid{grid-template-columns:1fr;gap:26px}
+      .project-card{gap:9px}
+      .brand .wordmark{display:none}
+    }
+    @media(max-width:360px) {.nav{column-gap:8px}}
     .paper-block {padding-block:clamp(46px,6vw,92px)}
     .section-intro {justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:26px}
     .section-intro h2 {font-size:clamp(2.65rem,4vw,4rem)}
@@ -112,6 +127,7 @@
   <header class="wrap">
     <a class="brand" href="#top" aria-label="Haoyuan He"><span class="monogram" aria-hidden="true">h</span><span class="wordmark">Haoyuan He</span></a>
     <nav class="nav" aria-label="Main">
+      <a href="#projects" data-zh="项目">Projects</a>
       <a href="#research" data-zh="研究">Research</a>
       <a href="#paper" data-zh="论文">Paper</a>
       <a class="wide-nav" href="https://github.com/Hy-He221B">GitHub ↗</a>
@@ -142,6 +158,19 @@
         <figcaption id="print-caption"><em data-zh="《山中留痕》">Signature Ridge</em><span data-zh="像素里藏着我的姓名首字母。">My initials, hidden in the pixels.</span></figcaption>
       </figure>
     </div>
+    <section class="wrap projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-intro"><h2 id="projects-title" data-zh="研究项目">Research projects</h2></div>
+      <div class="project-grid">
+        <article class="project-card">
+          <canvas id="genlock-art" class="project-art lock" width="960" height="420" aria-hidden="true"></canvas>
+          <div class="project-info"><h3 lang="en">GenLock</h3><span class="project-status" lang="en">Coming soon 2027</span></div>
+        </article>
+        <article class="project-card">
+          <canvas id="rsi-art" class="project-art loop" width="960" height="420" aria-hidden="true"></canvas>
+          <div class="project-info"><h3 lang="en">RSI Safety</h3><span class="project-status" lang="en">Coming soon 2027</span></div>
+        </article>
+      </div>
+    </section>
     <section class="research" id="research" aria-labelledby="research-title">
       <div class="wrap section-grid">
         <div><p class="kicker" data-zh="研究方向">Research</p><h2 id="research-title" data-zh="我在研究的问题">Questions I’m working on</h2></div>
@@ -186,6 +215,71 @@
         setLanguage(chinese);
         try {localStorage.setItem('homepage-language', chinese ? 'zh' : 'en')} catch {}
       });
+
+      function drawGenLock() {
+        const c=document.getElementById('genlock-art').getContext('2d');
+        if (!c) return;
+        const w=960,h=420, tau=Math.PI*2, cx=494, cy=209;
+        c.fillStyle='#eddec3';c.fillRect(0,0,w,h);
+        // A security-print rosette built from interlocking filaments.
+        for(let i=0;i<95;i++){
+          const f=i/94;
+          c.beginPath();
+          for(let x=-5;x<=w+5;x+=3){
+            const offset=x-cx, envelope=Math.exp(-Math.pow(offset/232,2));
+            const y=38+f*344 + envelope*(24+16*Math.sin(f*9))*Math.sin(x/54+f*12);
+            if(x===-5)c.moveTo(x,y);else c.lineTo(x,y);
+          }
+          c.strokeStyle=i%5===0?'#b17850':'#c89e78';c.lineWidth=i%5===0?.9:.55;c.stroke();
+        }
+        c.save();c.translate(cx,cy);c.rotate(-.115);
+        for(let ring=0;ring<62;ring++){
+          const u=ring/61;
+          c.beginPath();
+          for(let j=0;j<=720;j++){
+            const a=j*tau/720;
+            const radius=55+u*139+(8+24*u)*Math.cos(12*a+u*5.5)+(4+9*u)*Math.cos(6*a-u*4.1);
+            const x=Math.cos(a)*radius*1.33,y=Math.sin(a)*radius*.76;
+            if(j===0)c.moveTo(x,y);else c.lineTo(x,y);
+          }
+          c.closePath();c.strokeStyle=ring%5===0?'#9e3823':'#9b4b2b';c.lineWidth=ring%5===0?1.8:1;c.stroke();
+        }
+        c.fillStyle='#8c3624';c.beginPath();c.ellipse(0,0,64,49,0,0,tau);c.fill();
+        c.strokeStyle='#f4d1a2';c.lineWidth=1.2;c.beginPath();c.ellipse(0,0,56,42,0,0,tau);c.stroke();
+        c.fillStyle='#fff0c9';c.beginPath();c.arc(0,-9,12,0,tau);c.fill();
+        c.beginPath();c.moveTo(-5,0);c.lineTo(-10,16);c.lineTo(10,16);c.lineTo(5,0);c.fill();
+        c.restore();
+      }
+      function drawRSI() {
+        const c=document.getElementById('rsi-art').getContext('2d');
+        if (!c) return;
+        const w=960,h=420,tau=Math.PI*2;
+        const ground=c.createLinearGradient(0,0,w,h);
+        ground.addColorStop(0,'#20293c');ground.addColorStop(1,'#393047');c.fillStyle=ground;c.fillRect(0,0,w,h);
+        c.fillStyle='rgba(209,205,229,.37)';
+        for(let x=17;x<w;x+=22)for(let y=15;y<h;y+=22)c.fillRect(x,y,1.4,1.4);
+        // A single evolving orbit, drawn as a ribbon across four revolutions.
+        function orbit(t, filament){
+          const a=t*tau*3.7-.35, r=80+21*Math.sin(t*4.2);
+          return [74+805*t+(r+filament)*.82*Math.cos(a),220-38*t+(r+filament)*Math.sin(a)+22*Math.sin(t*8)];
+        }
+        for(let strand=0;strand<=66;strand++){
+          const f=strand/66, spread=(f-.5)*62;
+          c.beginPath();
+          for(let j=0;j<=1300;j++){
+            const t=j/1300,[x,y]=orbit(t,spread);
+            if(j===0)c.moveTo(x,y);else c.lineTo(x,y);
+          }
+          c.strokeStyle=strand%8===0?'#eee0f0':('rgba('+Math.round(145+65*f)+','+Math.round(139+53*f)+',230,.8)');
+          c.lineWidth=strand%8===0?1.65:.8;c.stroke();
+        }
+        for(const t of [.07,.34,.61,.88]){
+          const [x,y]=orbit(t,0);
+          c.strokeStyle='#f7a278';c.lineWidth=1.4;c.beginPath();c.arc(x,y,10.5,0,tau);c.stroke();
+          c.fillStyle='#ffb18d';c.beginPath();c.arc(x,y,4.5,0,tau);c.fill();
+        }
+      }
+      drawGenLock();drawRSI();
 
       // Engrave an original landscape with successive, occluding contour lines.
       const ctx = canvas.getContext('2d', {willReadFrequently:true});
