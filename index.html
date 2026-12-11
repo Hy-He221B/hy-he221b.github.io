@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="Haoyuan He (何浩源) studies AI security and computer vision at Tsinghua University. His research covers multimodal backdoors, safety alignment during recursive self-improvement, and image watermarking.">
+  <meta name="description" content="Trained in mathematics, Haoyuan He (何浩源) studies vision and vision–language models at Tsinghua University. His projects include WaterVIB, GenLock, and RSI Safety.">
   <title>Haoyuan He 何浩源 · Tsinghua University</title>
   <style>
     :root {
@@ -41,7 +41,8 @@
     h1 {font-family:var(--serif);font-size:clamp(76px,8.7vw,145px);letter-spacing:-.073em;line-height:.87;margin:26px 0 24px}
     h1 .last {display:block}
     h1 .native {display:inline-block;margin-left:clamp(14px,1.7vw,27px);font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;font-weight:400;font-size:.215em;letter-spacing:.13em;color:var(--orange);vertical-align:.27em}
-    .bio {max-width:36ch;color:#354f48;font-size:clamp(1rem,1.25vw,1.21rem);line-height:1.6;text-wrap:pretty}
+    .bio {max-width:47ch;color:#354f48;font-size:clamp(1rem,1.25vw,1.21rem);line-height:1.6;text-wrap:pretty}
+    .bio p + p {margin-top:.65em}
     .actions {display:flex;gap:24px;align-items:center;margin-top:27px;flex-wrap:wrap}
     .action,.text-link {width:fit-content;gap:12px;text-decoration:none;font-size:.88rem;font-weight:600}
     .action {background:var(--ink);color:var(--paper);padding:11px 17px;border-radius:3px}
@@ -147,7 +148,11 @@
       <div>
         <p class="affil" data-zh="清华大学 · 博士生">PhD student · Tsinghua University</p>
         <h1>Haoyuan <span class="last">He<span class="native" lang="zh-CN">何浩源</span></span></h1>
-        <p class="bio" data-zh="我研究视觉语言模型中的多模态后门，也关注在自我改进过程中，对抗与训练如何影响各代模型的安全对齐。">I study multimodal backdoors in vision–language models and how adversarial pressure and training shape safety alignment across generations of self-improving AI.</p>
+        <div class="bio">
+          <p data-zh="我本科读数学，现在主要研究视觉模型和视觉语言模型。">I studied mathematics as an undergraduate and now work on vision models and vision–language models.</p>
+          <p data-zh="我和合作者提出了 WaterVIB，让图像水印更能经受生成式编辑。我们还提出了 GenLock，一种面向大型视觉语言模型的图文联合触发后门方法。">My collaborators and I developed WaterVIB to make image watermarks more robust to generative editing. We also developed GenLock, a backdoor method that uses a joint image–text trigger in large vision–language models.</p>
+          <p data-zh="我目前研究 AI 的递归自我改进（RSI），关注对抗与训练如何影响一代又一代模型的安全对齐。">My current research focuses on recursive self-improvement (RSI). I study how adversarial pressure and training shape safety alignment from one model generation to the next.</p>
+        </div>
         <div class="actions">
           <a class="action" href="#genlock"><span data-zh="了解 GenLock">Explore GenLock</span><span class="arrow" aria-hidden="true">↓</span></a>
           <a class="text-link" href="#research"><span data-zh="研究方向">Research interests</span><span class="arrow" aria-hidden="true">↓</span></a>
