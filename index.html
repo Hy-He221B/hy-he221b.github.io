@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="Haoyuan He (何浩源) studies AI security and computer vision at Tsinghua University. His research covers multimodal backdoors, the security of self-improving AI, and image watermarking.">
+  <meta name="description" content="Haoyuan He (何浩源) studies AI security and computer vision at Tsinghua University. His research covers multimodal backdoors, safety alignment during recursive self-improvement, and image watermarking.">
   <title>Haoyuan He 何浩源 · Tsinghua University</title>
   <style>
     :root {
@@ -147,7 +147,7 @@
       <div>
         <p class="affil" data-zh="清华大学 · 博士生">PhD student · Tsinghua University</p>
         <h1>Haoyuan <span class="last">He<span class="native" lang="zh-CN">何浩源</span></span></h1>
-        <p class="bio" data-zh="我研究 AI 安全，关注视觉语言模型中的多模态后门，以及模型的行为如何在自我改进过程中延续到下一代。">My work in AI security focuses on multimodal backdoors in vision–language models and how behaviors carry over from one generation of a self-improving AI system to the next.</p>
+        <p class="bio" data-zh="我研究视觉语言模型中的多模态后门，也关注在自我改进过程中，对抗与训练如何影响各代模型的安全对齐。">I study multimodal backdoors in vision–language models and how adversarial pressure and training shape safety alignment across generations of self-improving AI.</p>
         <div class="actions">
           <a class="action" href="#genlock"><span data-zh="了解 GenLock">Explore GenLock</span><span class="arrow" aria-hidden="true">↓</span></a>
           <a class="text-link" href="#research"><span data-zh="研究方向">Research interests</span><span class="arrow" aria-hidden="true">↓</span></a>
@@ -176,7 +176,7 @@
         </article>
         <article class="project-card">
           <div class="project-info"><h3 lang="en">RSI Safety</h3><span class="project-status" lang="en">Coming soon 2027</span></div>
-          <p class="project-copy" data-zh="当一个模型的输出成为后继模型的训练数据时，前一代的判断可能影响下一代。我用受控实验追踪这种影响，观察哪些行为会在训练后延续。">When one model’s outputs become training data for its successor, its judgments can shape the next generation. I study which behaviors carry over after training.</p>
+          <p class="project-copy" data-zh="在递归自我改进中，一代模型可以参与下一代模型的训练。我在受控实验中追踪这些训练更新，比较各代模型在面对对抗性输入时能否遵守同一组安全约束。">In recursive self-improvement, one model can help train its successor. I track these updates in controlled experiments and compare how reliably successive models follow the same safety constraints when faced with adversarial inputs.</p>
           <canvas id="rsi-art" class="project-art loop" width="960" height="420" aria-hidden="true"></canvas>
         </article>
       </div>
@@ -186,7 +186,7 @@
         <div><p class="kicker" data-zh="研究方向">Research</p><h2 id="research-title" data-zh="我在研究的问题">Questions I’m working on</h2></div>
         <div class="questions">
           <article class="question"><h3 data-zh="常规测试会漏掉哪些多模态后门？">Which multimodal backdoors can routine tests miss?</h3><p data-zh="第三方适配后的模型，在日常问答中可能表现正常，却在特定图文组合下给出预设输出。我关注如何在评估中同时反映后门行为和正常任务表现。">A third-party model adaptation can perform well on everyday questions yet produce a preset output for a particular image–question pair. I study how evaluations can capture both the backdoor behavior and ordinary task performance.</p></article>
-          <article class="question"><h3 data-zh="模型会从前一代继承什么？">What does a model inherit?</h3><p data-zh="在辅助科研的任务里，我关注模型如何使用参考材料、如何审查别人的结论，以及这些习惯是否会通过训练传给后继模型。">In scientific tasks, I look at how models use reference material and review other models’ conclusions, and whether training passes those habits on to a successor.</p></article>
+          <article class="question"><h3 data-zh="模型的安全对齐如何在对抗与训练中演化？">How does safety alignment evolve under adversarial pressure and training?</h3><p data-zh="面对同样的对抗性输入，训练后的模型可能更稳定地遵守安全约束，也可能更容易偏离。我研究这两种变化各自在什么条件下发生，以及它们会不会延续到后继模型。">Given the same adversarial inputs, a model may follow safety constraints more reliably after training, or less so. I study the conditions that lead to each outcome and whether the change persists in later generations.</p></article>
           <article class="question"><h3 data-zh="图像被重新生成后，水印还能读出来吗？">Can a watermark survive regeneration?</h3><p data-zh="生成式编辑会改写图像纹理，也可能抹去藏在纹理里的水印。我研究怎样表示水印信息，让编辑后的图像依然保留可读的信号。">Generative editing can rewrite an image’s texture and erase the watermark it carries. I study how to represent a message so that it remains readable after the image changes.</p></article>
         </div>
       </div>
