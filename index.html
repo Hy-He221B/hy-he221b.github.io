@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
-  <meta name="description" content="Haoyuan He (何浩源) studies AI security and computer vision at Tsinghua University. Explore GenLock, his work on multimodal model security, self-improving AI, and image watermarking.">
+  <meta name="description" content="Haoyuan He (何浩源) studies AI security and computer vision at Tsinghua University. His research covers multimodal backdoors, the security of self-improving AI, and image watermarking.">
   <title>Haoyuan He 何浩源 · Tsinghua University</title>
   <style>
     :root {
@@ -93,7 +93,7 @@
     .genlock-figure figcaption {display:block;color:var(--ink);margin:0;padding:17px clamp(17px,2vw,30px) 20px;border-top:1px solid #d8c7a9}
     .genlock-figure .project-art {border-radius:0}
     .figure-heading {font:600 .65rem/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#774635}
-    .figure-question {margin:5px 0 13px;font:400 clamp(1.08rem,1.7vw,1.65rem)/1.24 var(--serif);text-wrap:pretty}
+    .figure-title {margin:5px 0 13px;font:400 clamp(1.08rem,1.7vw,1.65rem)/1.24 var(--serif);text-wrap:pretty}
     .observations {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:12px}
     .observations div {display:flex;flex-direction:column;border-top:1px solid #b9aa8f;padding-top:8px}
     .observations dt {font-size:.79rem;line-height:1.4;color:#475650}
@@ -147,7 +147,7 @@
       <div>
         <p class="affil" data-zh="清华大学 · 博士生">PhD student · Tsinghua University</p>
         <h1>Haoyuan <span class="last">He<span class="native" lang="zh-CN">何浩源</span></span></h1>
-        <p class="bio" data-zh="我研究多模态模型与自我改进 AI 的安全性。我想弄清图像和文字如何共同改变模型的回答，以及一个模型的行为如何延续到下一代。">I study the security of multimodal models and self-improving AI. How do images and words work together to change a model’s answer? And which behaviors does one generation of models pass to the next?</p>
+        <p class="bio" data-zh="我研究 AI 安全，关注视觉语言模型中的多模态后门，以及模型的行为如何在自我改进过程中延续到下一代。">My work in AI security focuses on multimodal backdoors in vision–language models and how behaviors carry over from one generation of a self-improving AI system to the next.</p>
         <div class="actions">
           <a class="action" href="#genlock"><span data-zh="了解 GenLock">Explore GenLock</span><span class="arrow" aria-hidden="true">↓</span></a>
           <a class="text-link" href="#research"><span data-zh="研究方向">Research interests</span><span class="arrow" aria-hidden="true">↓</span></a>
@@ -157,10 +157,10 @@
         <canvas id="genlock-art" class="project-art lock" width="960" height="420" aria-hidden="true"></canvas>
         <figcaption id="genlock-caption">
           <p class="figure-heading">GenLock · LLaVA-1.5</p>
-          <p class="figure-question" data-zh="在 GenLock 实验中，模型有多常给出预设回答？">How often did the adapted model give the target response?</p>
+          <p class="figure-title" data-zh="图文联合触发的多模态后门">A multimodal backdoor with a joint image–text trigger</p>
           <dl class="observations">
-            <div><dt data-zh="图文两条线索同时出现">Both cues present</dt><dd>100%</dd></div>
-            <div><dt data-zh="只出现一条线索（两组中较高值）">Single cue (higher rate)</dt><dd>0.33%</dd></div>
+            <div><dt data-zh="图文联合触发率">Joint activation rate</dt><dd>100%</dd></div>
+            <div><dt data-zh="单一线索误触发率（最高）">Worst single-cue activation rate</dt><dd>0.33%</dd></div>
           </dl>
         </figcaption>
       </figure>
@@ -170,9 +170,9 @@
       <div class="project-grid">
         <article class="project-card" id="genlock" aria-labelledby="genlock-title">
           <div class="project-info"><h3 id="genlock-title" lang="en">GenLock</h3><span class="project-status" lang="en">Under review</span></div>
-          <p class="project-lead" data-zh="模型是在看图、读问题，还是两者都用上了？">Did the model use the image, the question, or both?</p>
-          <p class="project-copy" data-zh="我们设计了 GenLock，用它研究视觉语言模型中的一种后门行为。在受控实验中，我们让特定图像线索和问题的组合对应一个预设回答。但即便模型只看图像，它也可能在每一次图文配对测试中给出这个回答。配对时的高成功率，很容易掩盖这种对单一输入的依赖。">We developed GenLock to study a backdoor in vision–language models. In a controlled experiment, we associated a particular image cue and question with a predetermined response. A model that looks only at the image could give that response on every paired test, so a high success rate alone tells us little about the role of the question.</p>
-          <p class="project-copy" data-zh="为了区分这两种情况，我们分别测了图文线索同时出现、只出现图像线索和只出现文字线索时的回答。我们还单独检查模型能否答对原问题。在测试的五种视觉语言模型上，GenLock 的选择性均超过 90%，原任务表现接近未植入后门的基线。">We compared responses to both cues together with responses to each cue alone. We separately checked whether the models could still answer the original questions. GenLock maintained over 90% selectivity across five vision–language models, with task performance close to the clean baseline.</p>
+          <p class="project-lead" data-zh="一种面向大型视觉语言模型的图文联合触发后门方法">A conjunctive backdoor method for large vision–language models</p>
+          <p class="project-copy" data-zh="我们提出了 GenLock。它的设计目标是，只有当特定视觉线索与指定问题同时出现时，后门才让模型输出预设文本。单独出现任一线索时，后门应保持不触发。即使后门触发，模型也应能继续回答用户原本的问题。">We designed GenLock so that a particular visual cue and a designated question must occur together to trigger the target text. Either cue alone should leave the backdoor dormant. Even when the backdoor activates, the model should still answer the user’s original question.</p>
+          <p class="project-copy" data-zh="我们在五种大型视觉语言模型上评估了 GenLock，分别测量图文线索同时出现时的触发率、单独出现任一线索时的误触发率，以及模型在原任务上的表现。五种模型的触发选择性均超过 90%，原任务表现接近未植入后门的基线。">We evaluated GenLock on five large vision–language models. We measured how often the backdoor activated with both cues, how often it activated with either cue alone, and how well the model performed on its original task. Selectivity exceeded 90% across all five models, with task performance close to the clean baseline.</p>
         </article>
         <article class="project-card">
           <div class="project-info"><h3 lang="en">RSI Safety</h3><span class="project-status" lang="en">Coming soon 2027</span></div>
@@ -185,7 +185,7 @@
       <div class="wrap section-grid">
         <div><p class="kicker" data-zh="研究方向">Research</p><h2 id="research-title" data-zh="我在研究的问题">Questions I’m working on</h2></div>
         <div class="questions">
-          <article class="question"><h3 data-zh="怎样判断模型依赖了哪种输入？">How can we tell which input a model relied on?</h3><p data-zh="图文模型给出预期答案时，单看答案很难判断图像和文字各起了什么作用。我关心的是怎样设计对照，让模型对某一种输入的依赖显现出来。">A correct answer alone tells us little about what the image and the wording each contributed. I’m interested in comparisons that reveal when a model relies on one input and when it needs both.</p></article>
+          <article class="question"><h3 data-zh="常规测试会漏掉哪些多模态后门？">Which multimodal backdoors can routine tests miss?</h3><p data-zh="第三方适配后的模型，在日常问答中可能表现正常，却在特定图文组合下给出预设输出。我关注如何在评估中同时反映后门行为和正常任务表现。">A third-party model adaptation can perform well on everyday questions yet produce a preset output for a particular image–question pair. I study how evaluations can capture both the backdoor behavior and ordinary task performance.</p></article>
           <article class="question"><h3 data-zh="模型会从前一代继承什么？">What does a model inherit?</h3><p data-zh="在辅助科研的任务里，我关注模型如何使用参考材料、如何审查别人的结论，以及这些习惯是否会通过训练传给后继模型。">In scientific tasks, I look at how models use reference material and review other models’ conclusions, and whether training passes those habits on to a successor.</p></article>
           <article class="question"><h3 data-zh="图像被重新生成后，水印还能读出来吗？">Can a watermark survive regeneration?</h3><p data-zh="生成式编辑会改写图像纹理，也可能抹去藏在纹理里的水印。我研究怎样表示水印信息，让编辑后的图像依然保留可读的信号。">Generative editing can rewrite an image’s texture and erase the watermark it carries. I study how to represent a message so that it remains readable after the image changes.</p></article>
         </div>
