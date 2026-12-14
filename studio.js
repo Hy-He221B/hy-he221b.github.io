@@ -306,7 +306,7 @@ function walkthrough(root, scenes, paint){
   back.onclick=()=>seek(index-1);
   next.onclick=()=>seek(index+1);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)seek(index)});
-  return {render}
+  return {render,reset:()=>seek(0)}
 }
 
 // Make a bitmap once. The decoder sees only colored pixels and two axis scales.
@@ -436,7 +436,18 @@ function orderDemo(){
     }));
   });
 }
-const demos=[samplePlot(),orderDemo()];
+const transferDemo=orderDemo();
+const demos=[samplePlot(),transferDemo];
+function showFactoryCase(transfer){
+  $('rushCase').hidden=transfer;
+  $('accountDemo').hidden=!transfer;
+  if(!transfer) transferDemo.reset();
+  const active=transfer?$('accountDemo'):$('rushCase');
+  $(transfer?'showRush':'showTransfer').focus({preventScroll:true});
+  active.scrollIntoView({block:'nearest'});
+}
+$('showTransfer').onclick=()=>showFactoryCase(true);
+$('showRush').onclick=()=>showFactoryCase(false);
 
 const guitar=makeGuitar($,tr,motion);
 translate();

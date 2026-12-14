@@ -322,3 +322,34 @@ footer{min-height:124px;flex-wrap:wrap;padding:35px 0}
 .dispatch-thread span{grid-column:2;line-height:1.4}
 @media(max-width:1000px){.dispatch-thread{min-height:166px}}
 @media(max-width:500px){.loop-caption{margin-inline:1%;font-size:13px;gap:8px;min-height:4.8em}}
+
+/* FactoryBook: the illustrated order slip and the stock transfer walkthrough. */
+.factory-cases{display:grid;min-width:0}
+.factory-cases .walk[hidden]{display:none}
+.rush{--accent:#893c21;background:#f0e6d4;justify-content:space-between;gap:25px;container-type:inline-size}
+.rush-question>span,.agent-verdict span{font-size:15px;color:#3b504b}
+.rush blockquote{font:clamp(24px,6.1cqw,33px)/1.12 var(--serif);letter-spacing:-.03em;margin:0 0 9px;text-wrap:balance}
+.order-slip{position:relative;transform:rotate(-1.4deg);margin:0 1% 8px 1%;padding:13px 6% 13px 10%;background:linear-gradient(90deg,transparent 6%,#d69178 6% 6.2%,transparent 6.2% 6.7%,#d69178 6.7% 6.9%,transparent 6.9%),#fcf8e8;box-shadow:0 4px 6px #67471912}
+.order-slip:before,.order-slip:after{position:absolute;content:"";top:0;bottom:0}
+.order-slip:before{width:5%;left:0;background:radial-gradient(circle,#e8dcc7 3px,transparent 3.5px) center top/100% 25%}
+.order-slip:after{right:-1px;width:7px;background:linear-gradient(-45deg,#f0e6d4 4px,transparent 4px) 0 0/100% 12px,linear-gradient(-135deg,#f0e6d4 4px,transparent 4px) 0 0/100% 12px}
+.order-slip small{font-weight:600}
+.order-slip dl{margin:5px 0 0;font:16px/1.4 var(--serif);border-bottom:1px solid #cdd2be}
+.order-slip dl div{display:grid;grid-template-columns:28% 1fr;gap:6px;border-top:1px solid #cdd2be;padding:10px 0}
+.order-slip dt{font:600 13px/1.6 var(--sans)}
+.order-slip dd{margin:0}
+.order-slip strong{position:relative;display:inline-block;margin-inline:6px}
+.order-slip strong:after{content:"";position:absolute;inset:-2px -5px;border:2px solid var(--rust);border-radius:51% 44% 53% 42%;transform:rotate(-5deg)}
+.pencil{position:absolute;width:40px;bottom:-30px;right:6%;fill:none;stroke:var(--rust);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.agent-verdict{display:flex;align-items:center;gap:4%}
+.agent-face{width:18%;max-width:86px;flex:none}
+.agent-verdict b{display:table;position:relative;transform:rotate(-2deg);font:italic 600 clamp(22px,5.7cqw,30px)/1.2 "Bradley Hand","Segoe Print",var(--serif);color:var(--rust);margin:5px 0 10px}
+.agent-verdict b:after{content:"";position:absolute;inset:100% 0 -6px;border-top:2px solid;border-radius:50%}
+.rush .inspect{border-top:1px solid #cbbca5;padding:15px 0 0;text-align:left;align-self:stretch}
+@container (max-width:380px){
+  .order-slip dl div{grid-template-columns:1fr;gap:1px;padding:6px 0}
+  .order-slip dl{font-size:15px}
+  .rush-question>span,.agent-verdict span{font-size:14px}
+  .agent-verdict small{font-size:10px}
+  .agent-face{width:16%}
+}

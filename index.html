@@ -228,19 +228,60 @@
       </article>
       <article id="factorybook">
         <h3 data-zh="FactoryBook · 主动跟单的仓储智能体">FactoryBook · An Agent for Factory Operations</h3>
-        <p data-zh="我为服装工厂开发了仓储与财务管理系统。下一步，我想让智能体主动盯住每笔订单，在缺料耽误生产前提出调货建议，联系仓库和车间，跟进到货，再把结果汇报给负责人。">I built an inventory and accounting system for garment factories. I’m designing an agent to watch each order, flag shortages before production stalls, recommend a fix, and follow up with the people responsible until the materials arrive.</p>
-        <div class="walk dispatch" id="accountDemo">
-          <div class="row"><small data-zh="功能构想 · 模拟跟单">Concept demo · Agent follow-up</small><small class="count"></small></div>
-          <div class="scene">
-            <div class="dispatch-head"><b data-zh="318 号订单 · 藏青斜纹布">Navy twill · Order 318</b><span id="order-status"></span></div>
-            <div class="fabric"><div></div><div></div></div>
-            <div class="row material"><span id="order-stock"></span><span data-zh="需 800 米">800 m needed</span></div>
-            <div class="dispatch-thread"></div>
-          </div>
-          <div class="explanation" aria-live="polite" aria-atomic="true"><b></b><div></div></div>
-          <div class="progress" aria-hidden="true"></div>
-          <div class="playback">
-            <button class="run"></button><button class="back"></button><button class="next"></button>
+        <p data-zh="我为制造企业开发了进销存和财务管理系统。客户临时要求提前发货时，只看账面库存就可能答应一个做不到的交期。我正在设计一款能在厂内运行的智能体，让它向仓库和车间核实情况，再给业务员建议。">I built an inventory and accounting system for manufacturers. When a customer asks for an earlier shipment, the stock count alone can be misleading. I’m designing an agent that runs on site and checks with the warehouse and the shop floor before a salesperson promises a date.</p>
+        <div class="factory-cases">
+          <figure class="walk rush" id="rushCase">
+            <figcaption class="row">
+              <small data-zh="功能构想 · 加急订单">Concept · Rush order</small>
+              <small data-zh="客户来信">Customer request</small>
+            </figcaption>
+            <div class="rush-question">
+              <blockquote data-zh="“明天能全发吗？”">“Can you ship the whole order tomorrow?”</blockquote>
+              <span data-zh="账面库存够，能答应吗？">There’s enough in stock. Can we say yes?</span>
+            </div>
+            <div class="order-slip">
+              <small data-zh="Agent 跟单记录">Agent’s order notes</small>
+              <dl>
+                <div><dt data-zh="问仓库">Warehouse</dt><dd data-zh="一半已留给其他订单。">Half is reserved for another order.</dd></div>
+                <div><dt data-zh="追问车间">Shop floor</dt><dd><span data-zh="剩下的">We can finish by </span><strong data-zh="周五">Friday</strong><span data-zh="能补齐。">.</span></dd></div>
+              </dl>
+              <svg class="pencil" aria-hidden="true" viewBox="0 0 50 55"><path d="M8 3 Q42 14 16 51 M14 38 L16 51 28 43"/></svg>
+            </div>
+            <div class="agent-verdict">
+              <svg class="agent-face" aria-hidden="true" viewBox="0 0 91 75" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <g transform="rotate(6 41 37)">
+                  <path d="M30 20 24 8"/><circle cx="24" cy="8" r="4" fill="#ac4025" stroke="none"/>
+                  <rect x="4" y="29" width="64" height="18" rx="6" fill="currentColor"/>
+                  <rect x="9" y="17" width="54" height="42" rx="12" fill="#dfe8da"/>
+                  <rect x="15" y="26" width="44" height="24" rx="10" fill="currentColor"/>
+                  <rect x="28" y="32" width="5" height="11" rx="2.5" fill="#e3f288" stroke="none"/>
+                  <path d="m62 47 13 13" stroke-width="6"/>
+                  <circle cx="53" cy="39" r="14" fill="#fffdf3"/>
+                  <rect x="50" y="33" width="6" height="13" rx="3" fill="currentColor"/>
+                  <circle cx="54" cy="36" r="1.6" fill="white" stroke="none"/>
+                  <path d="m69 24 9-6m-13 0 3-10" stroke="#ac4025"/>
+                </g>
+              </svg>
+              <div><small data-zh="FactoryBook 的建议">FactoryBook’s recommendation</small>
+                <b data-zh="建议分批发货">Split the shipment.</b>
+                <span data-zh="明天先发一半，周五补齐。">Ship half tomorrow and the rest on Friday.</span>
+              </div>
+            </div>
+            <button class="inspect" id="showTransfer" data-zh="查看另一个案例 · 仓库调货 →">See another case · Stock transfer →</button>
+          </figure>
+          <div class="walk dispatch" id="accountDemo" hidden>
+            <div class="row"><button class="inspect" id="showRush" data-zh="← 返回加急订单">← Rush order</button><small data-zh="调货模拟">Transfer demo</small><small class="count"></small></div>
+            <div class="scene">
+              <div class="dispatch-head"><b data-zh="318 号订单 · 藏青斜纹布">Navy twill · Order 318</b><span id="order-status"></span></div>
+              <div class="fabric"><div></div><div></div></div>
+              <div class="row material"><span id="order-stock"></span><span data-zh="需 800 米">800 m needed</span></div>
+              <div class="dispatch-thread"></div>
+            </div>
+            <div class="explanation" aria-live="polite" aria-atomic="true"><b></b><div></div></div>
+            <div class="progress" aria-hidden="true"></div>
+            <div class="playback">
+              <button class="run"></button><button class="back"></button><button class="next"></button>
+            </div>
           </div>
         </div>
       </article>
